@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Matchmaker</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+
+        .app-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.15);
+        }
+
+        .app-container h2 {
+            margin-bottom: 20px;
+        }
+
+        .app-container label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 25px;
+            background-color: #0d3b66;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2c6fb2;
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f4f7fa;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .video-section {
+            max-width: 1000px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .video-section iframe {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            border: none;
+            border-radius: 12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            Andrew Baker
+        </div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="scratch.html">Life Outside the Classroom</a></li>
+            <li><a href="movieapp.html">Movie App</a></li>
+        </ul>
+
+    </nav>
+
+    <header class="page-header">
+
+        <h1>Movie Matchmaker</h1>
+
+    </header>
+
+    <section class="video-section">
+
+        <h2>One Of My Favorite Movies</h2>
+
+        <!-- Replace VIDEO_ID later -->
+
+        <iframe
+    width="800"
+    height="450"
+    src="https://www.youtube.com/embed/1GT1jFsNnPw"
+    title="Vengeance Trailer"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+        </iframe>
+
+    </section>
+
+    <div class="app-container">
+
+        <h2>Find Your Next Movie</h2>
+
+        <label for="genre">Choose a Genre</label>
+
+        <select id="genre">
+            <option value="drama">Drama</option>
+            <option value="comedy">Comedy</option>
+            <option value="animation">Animation</option>
+            <option value="action">Action</option>
+        </select>
+
+        <label for="mood">Choose a Mood</label>
+
+        <select id="mood">
+            <option value="serious">Serious</option>
+            <option value="fun">Fun</option>
+        </select>
+
+        <label for="length">How Much Time Do You Have?</label>
+
+        <select id="length">
+            <option value="long">Long Movie</option>
+            <option value="short">Short Movie</option>
+        </select>
+
+        <button onclick="recommendMovie()">
+            Find My Movie
+        </button>
+
+        <div id="result">
+            Your recommendation will appear here.
+        </div>
+
+    </div>
+
+    <footer>
+
+        <p>
+            Andrew Baker | Web Development Final Project
+        </p>
+
+    </footer>
+
+   <script>
+
+const movies = {
+
+    drama: [
+        "The Departed",
+        "The Big Short",
+        "Whiplash",
+        "The Shawshank Redemption",
+        "Forrest Gump",
+        "Good Will Hunting",
+        "A Beautiful Mind",
+        "The Green Mile",
+        "The Social Network",
+        "Moneyball",
+        "Spotlight",
+        "The Prestige",
+        "Oppenheimer",
+        "The Imitation Game",
+        "12 Years a Slave",
+        "The Pursuit of Happyness",
+        "Lincoln",
+        "The King's Speech",
+        "Django Unchained",
+        "Gladiator",
+        "Interstellar",
+        "The Dark Knight",
+        "Catch Me If You Can",
+        "The Wolf of Wall Street",
+        "Parasite"
+    ],
+
+    comedy: [
+        "The Nice Guys",
+        "Step Brothers",
+        "Anchorman",
+        "Superbad",
+        "21 Jump Street",
+        "22 Jump Street",
+        "Napoleon Dynamite",
+        "School of Rock",
+        "The Hangover",
+        "Elf",
+        "Dumb and Dumber",
+        "Tommy Boy",
+        "Wedding Crashers",
+        "Talladega Nights",
+        "Hot Rod",
+        "Groundhog Day",
+        "Ghostbusters",
+        "Mean Girls",
+        "Crazy Rich Asians",
+        "Ferris Bueller's Day Off",
+        "We're the Millers",
+        "Zoolander",
+        "The Internship",
+        "Shrek",
+        "The Emperor's New Groove"
+    ],
+
+    animation: [
+        "Cars",
+        "Toy Story",
+        "Toy Story 2",
+        "Toy Story 3",
+        "Monsters Inc.",
+        "Finding Nemo",
+        "The Incredibles",
+        "Ratatouille",
+        "Inside Out",
+        "Up",
+        "Coco",
+        "WALL-E",
+        "Luca",
+        "Soul",
+        "Frozen",
+        "Moana",
+        "How to Train Your Dragon",
+        "Kung Fu Panda",
+        "Spider-Man: Into the Spider-Verse",
+        "The Lego Movie",
+        "Encanto",
+        "Big Hero 6",
+        "Zootopia",
+        "Despicable Me",
+        "Shrek 2"
+    ],
+
+    action: [
+        "Top Gun: Maverick",
+        "Mission Impossible",
+        "The Dark Knight",
+        "Gladiator",
+        "Mad Max: Fury Road",
+        "John Wick",
+        "John Wick Chapter 2",
+        "John Wick Chapter 3",
+        "Casino Royale",
+        "Skyfall",
+        "No Time To Die",
+        "Inception",
+        "The Matrix",
+        "The Bourne Identity",
+        "The Bourne Supremacy",
+        "The Bourne Ultimatum",
+        "Avengers Endgame",
+        "Iron Man",
+        "Captain America: Winter Soldier",
+        "Spider-Man: No Way Home",
+        "Black Panther",
+        "Dune",
+        "Dune Part Two",
+        "The Batman",
+        "Tenet"
+    ]
+};
+
+function recommendMovie() {
+
+    let genre =
+        document.getElementById("genre").value;
+
+    let mood =
+        document.getElementById("mood").value;
+
+    let length =
+        document.getElementById("length").value;
+
+    let movieList = movies[genre];
+
+    let randomMovie =
+        movieList[Math.floor(Math.random() * movieList.length)];
+
+    let description = "";
+
+    if (mood === "serious") {
+
+        description =
+            "You selected a more serious movie experience.";
+
+    } else {
+
+        description =
+            "You selected a fun and entertaining movie experience.";
+
+    }
+
+    if (length === "long") {
+
+        description +=
+            " Perfect for a longer movie night.";
+
+    } else {
+
+        description +=
+            " Perfect if you're short on time.";
+
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h3>🎬 Recommended Movie</h3>" +
+        "<p><strong>" + randomMovie + "</strong></p>" +
+        "<p>" + description + "</p>";
+}
+
+</script>
+
+</body>
+
+</html>
